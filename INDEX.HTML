@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager App</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+    <div id="auth-screen" class="screen">
+        <div class="auth-container">
+            <h1>Task Manager</h1>
+            <div id="login-form">
+                <h2>Login</h2>
+                <form id="login-form-fields">
+                    <input type="email" id="login-email" placeholder="Email" required>
+                    <input type="password" id="login-password" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                    <p>Don't have an account? <span class="toggle-link" onclick="toggleAuthMode()">Register here</span></p>
+                </form>
+            </div>
+
+            <div id="register-form" style="display: none;">
+                <h2>Register</h2>
+                <form id="register-form-fields">
+                    <input type="text" id="register-name" placeholder="Name" required>
+                    <input type="email" id="register-email" placeholder="Email" required>
+                    <input type="password" id="register-password" placeholder="Password" required>
+                    <button type="submit">Register</button>
+                    <p>Already have an account? <span class="toggle-link" onclick="toggleAuthMode()">Login here</span></p>
+                </form>
+            </div>
+            <p id="auth-message" class="error-message"></p>
+        </div>
+    </div>
+
+    <div id="main-screen" class="screen" style="display: none;">
+        <header>
+            <span id="welcome-message">Welcome, User!</span>
+            <div class="header-controls">
+                <button id="theme-toggle-btn" title="Toggle Theme">
+                    <span class="material-icons">light_mode</span>
+                </button>
+                <button id="logout-btn" class="logout-btn">Logout</button>
+            </div>
+        </header>
+
+        <main class="task-manager-grid">
+            <section id="pending-tasks-section" class="task-section pending-bg">
+                <h3>🟥 Pending Tasks (<span id="pending-count">0</span>)</h3>
+                <div id="pending-tasks-list" class="task-list">
+                    </div>
+            </section>
+
+            <section id="completed-tasks-section" class="task-section completed-bg">
+                <h3>🟩 Completed Tasks (<span id="completed-count">0</span>)</h3>
+                <div id="completed-tasks-list" class="task-list">
+                    </div>
+            </section>
+        </main>
+
+        <button id="add-task-btn" class="add-task-btn" title="Add New Task">+</button>
+
+        <div id="task-modal" class="modal">
+            <div class="modal-content">
+                <h2><span id="modal-title">Add New Task</span></h2>
+                <form id="task-form">
+                    <input type="hidden" id="task-id">
+                    <input type="text" id="task-title" placeholder="Task Title" required>
+                    <textarea id="task-description" placeholder="Task Description" required></textarea>
+                    <button type="submit" id="save-task-btn">Save Task</button>
+                    <button type="button" class="close-modal-btn" onclick="closeModal()">Cancel</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
